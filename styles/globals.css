@@ -1,0 +1,101 @@
+@font-face {
+  font-family: 'Ubuntu';
+  src: url('/fonts/ubuntu/Ubuntu-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ubuntu';
+  src: url('/fonts/ubuntu/Ubuntu-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ubuntu';
+  src: url('/fonts/ubuntu/Ubuntu-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  font-size: 18px;
+}
+
+html,
+body,
+#__next {
+  height: 100%;
+  width: 100%;
+}
+
+@layer base {
+  body {
+    font-family: "Ubuntu", ui-sans-serif, system-ui, sans-serif;
+    margin: 0;
+    background-color: var(--background);
+    color: var(--text);
+  }
+}
+
+:root {
+  --text: #090304;
+  --background: #fcf8f8;
+  --primary: #f9163d;
+  --secondary: #00e67f;
+  --secondary2: #a2fc7b;
+  --accent: #4afa7d;
+  --accent2: #4decda;
+  --radius: 0.75rem;
+}
+
+.button-style {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.5rem;                    /* gently rounded corners */
+  font-size: 1.5rem;
+  line-height: 2rem;
+  background-color: var(--secondary);
+  color: var(--text);
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+  display: block;
+  margin: 0 auto; /* top margin */
+  text-decoration: none; /* remove underline when used on a <a> */
+}
+
+.button-style:hover {
+  filter: brightness(0.9);                  /* auto-darken */
+  transform: translateY(-1px);              /* pop up */
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* simple circular X button used for closing dialogs */
+.close-circle {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background: #e5e7eb; /* gray */
+  color: #6b7280;      /* darker gray X */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: opacity 0.2s, filter 0.2s;
+  text-decoration: none; /* remove underline when used on a <a> */
+}
+.close-circle:hover {
+  opacity: 0.8;
+  filter: brightness(0.9);
+}
