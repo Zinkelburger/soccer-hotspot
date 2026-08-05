@@ -1,5 +1,6 @@
 'use client';
 import { useState, type FormEvent } from 'react';
+import TurnstileWidget from './TurnstileWidget';
 import type { SpotCategory } from '@/types/spot';
 
 const categories: SpotCategory[] = ['park', 'tournament', 'club'];
@@ -11,15 +12,24 @@ export default function SubmitClub() {
   const [website, setWebsite]   = useState('');
   const [notes, setNotes]       = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError]       = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!name) return;
-    await fetch('/api/submit', {
+    const res = await fetch('/api/submit', {
       method:  'POST',
       headers: { 'Content-Type': 'application/json' },
-      body:    JSON.stringify({ name, category, gmap, website, notes }),
-    });
+      body:    JSON.stringify({ name, category, gmap, website, notes, turnstileToken }),
+    }).catch(() => null);
+    if (!res || !res.ok) {
+      setError('Verification failed — please try again.');
+      // Turnstile tokens are single-use; get a fresh one for the retry.
+      setTurnstileToken('');
+      window.turnstile?.reset();
+      return;
+    }
     setSubmitted(true);
     setName(''); setCategory('club'); setGmap(''); setWebsite(''); setNotes('');
   };
@@ -119,6 +129,12 @@ export default function SubmitClub() {
           onChange={(e) => setNotes(e.target.value)}
         />
       </label>
+
+      {/* Bot check */}
+      <TurnstileWidget onToken={setTurnstileToken} />
+      {error && (
+        <p className="text-sm" style={{ color: '#dc2626', margin: 0 }}>{error}</p>
+      )}
 
       {/* Submit button */}
       <button type="submit" className="button-style mx-auto">
