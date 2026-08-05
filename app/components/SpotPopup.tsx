@@ -1,7 +1,6 @@
 // components/SpotPopup.tsx
 'use client';
 import { useEffect, useState } from 'react';
-import TurnstileWidget from './TurnstileWidget';
 
 type Props = {
   spot: any;
@@ -14,7 +13,6 @@ export default function SpotPopup({ spot, onClose }: Props) {
   const [rating, setRating] = useState(0);
   const [visitedAt, setVisitedAt] = useState('');
   const [reportOpen, setReportOpen] = useState(false);
-  const [turnstileToken, setTurnstileToken] = useState('');
   const [stats, setStats] = useState<{ visits: number; rating: number | null }>({
     visits: 0,
     rating: null
@@ -34,13 +32,10 @@ export default function SpotPopup({ spot, onClose }: Props) {
     await fetch('/api/visit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ spotId: spot.id, rating, visitedAt, turnstileToken })
+      body: JSON.stringify({ spotId: spot.id, rating, visitedAt })
     });
     setRating(0);
     setVisitedAt('');
-    // Turnstile tokens are single-use; get a fresh one for the next report.
-    setTurnstileToken('');
-    window.turnstile?.reset();
     const data: { visits: number; rating: number | null } = await fetch(
       `/api/visit?spotId=${spot.id}`
     ).then((r) => r.json());
@@ -218,7 +213,6 @@ export default function SpotPopup({ spot, onClose }: Props) {
                   ))}
                 </select>
               </label>
-              <TurnstileWidget onToken={setTurnstileToken} />
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
                 <button
                   onClick={submit}
